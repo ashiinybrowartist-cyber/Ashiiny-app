@@ -3,67 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>AShiiny Esthétique – Espace clientes</title>
-<meta name="theme-color" content="#1a1a1a">
+<title>AShiiny Esthétique – Maquillage semi-permanent</title>
+<meta name="theme-color" content="#FAF6F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--noir:#1a1a1a;--or:#b8956a;--creme:#faf7f2;--gris:#8a8580;--ligne:#e8e2d9;--rouge:#b5523b;--vert:#5b7f5b}
+:root{--choco:#4A302B;--brun:#6E4B43;--or:#B08A63;--orc:#E3D2BC;--beige:#F3EBE1;--creme:#FAF6F1;--gris:#8C7E76;--ligne:#E8DDD0;--rouge:#A6533F;--vert:#6F7F5F}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--noir);font-size:16px;line-height:1.5}
-header{background:var(--noir);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-header h1{font-family:Georgia,serif;font-weight:400;font-size:19px;letter-spacing:.5px}
-header h1 span{color:var(--or)}
-header button{background:none;border:1px solid #555;color:#fff;padding:6px 10px;border-radius:6px;font-size:13px}
-main{max-width:640px;margin:0 auto;padding:18px 16px 90px}
-h2{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:6px 0 14px}
-h3{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--gris);margin:22px 0 10px;font-weight:600}
-.card{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:16px;margin-bottom:12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+body{font-family:Montserrat,-apple-system,sans-serif;background:var(--creme);color:var(--choco);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header{background:var(--creme);padding:16px 18px 12px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--ligne)}
+.logo{font-family:Italiana,serif;font-size:27px;letter-spacing:2px;line-height:1;color:var(--choco);text-decoration:none;display:inline-block}
+.logo small{display:block;font-family:Montserrat;font-size:9px;letter-spacing:4px;color:var(--or);margin-top:5px;text-transform:uppercase}
+#hdr{position:absolute;right:14px;top:18px}
+#hdr button,#hdr a{background:none;border:1px solid var(--ligne);color:var(--choco);padding:6px 12px;border-radius:20px;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;font-family:Montserrat}
+main{max-width:600px;margin:0 auto;padding:22px 18px 100px}
+h1,h2,.titre{font-family:Italiana,serif;font-weight:400;text-transform:uppercase;letter-spacing:1.5px;color:var(--choco);line-height:1.2}
+h1{font-size:30px;text-align:center;margin:8px 0 6px}
+h2{font-size:22px;margin:4px 0 12px}
+h3{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--or);margin:30px 0 12px;font-weight:600}
+h4{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19px;margin:16px 0 6px;color:var(--brun)}
+.accent{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--brun);text-align:center;line-height:1.4}
+p{margin-bottom:10px}
+.muted{color:var(--gris);font-size:13px}
+.centre{text-align:center}
+.sep{display:flex;align-items:center;gap:12px;margin:18px 0}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--choco);opacity:.5}
+.sep svg{width:22px;height:22px;fill:var(--brun)}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(74,48,43,.05)}
 a.card{display:block;color:inherit;text-decoration:none}
-.muted{color:var(--gris);font-size:14px}
-.badge{background:var(--rouge);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
-.badge.or{background:var(--or)}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--ligne);border-radius:8px;font-size:16px;font-family:inherit;background:#fff}
+a.card.row,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero{position:relative;border-radius:26px;overflow:hidden;margin-bottom:20px;background:var(--beige);min-height:120px}
+.hero img{width:100%;height:340px;object-fit:cover;object-position:center 30%;display:block}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,48,43,0) 40%,rgba(74,48,43,.75));display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff}
+.hero .voile .titre{color:#fff;font-size:26px}
+.hero .voile .accent{color:#F3EBE1;text-align:left;font-size:18px}
+.galerie{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.galerie img{height:240px;width:170px;object-fit:cover;border-radius:16px;scroll-snap-align:start;flex-shrink:0}
+a.card.etape,.etape{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.num{width:38px;height:38px;border-radius:50%;border:1px solid var(--or);display:flex;align-items:center;justify-content:center;font-family:Italiana;font-size:18px;color:var(--or);flex-shrink:0}
+.etape.ok .num{background:var(--choco);border-color:var(--choco);color:#fff;font-size:15px}
+.etape b{font-weight:600;font-size:14px;display:block}
+.etape .fl{margin-left:auto;color:var(--or);font-size:20px}
+.badge{background:var(--rouge);color:#fff;border-radius:20px;padding:2px 9px;font-size:10px;font-weight:600;letter-spacing:.5px;white-space:nowrap;text-transform:uppercase}
+.badge.or{background:var(--or)}.badge.choco{background:var(--choco)}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 6px;color:var(--brun)}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid var(--ligne);border-radius:12px;font-size:16px;font-family:Montserrat;background:#fff;color:var(--choco)}
+input:focus,textarea:focus{outline:none;border-color:var(--or)}
 textarea{min-height:80px;resize:vertical}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--noir);color:#fff;font-size:16px;font-weight:600;text-align:center;text-decoration:none;margin-top:14px;cursor:pointer}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:40px;background:var(--choco);color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-align:center;text-decoration:none;margin-top:16px;cursor:pointer;font-family:Montserrat}
 .btn.or{background:var(--or)}
-.btn.ligne{background:#fff;color:var(--noir);border:1px solid var(--noir)}
-.btn.petit{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin:0}
-.btn.rouge{background:#fff;color:var(--rouge);border:1px solid var(--rouge)}
-.btn:disabled{opacity:.5}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
-.tabs a{padding:8px 14px;border-radius:20px;border:1px solid var(--ligne);background:#fff;color:var(--noir);text-decoration:none;font-size:14px;white-space:nowrap}
-.tabs a.on{background:var(--noir);color:#fff;border-color:var(--noir)}
-.q{padding:14px 0;border-bottom:1px solid var(--ligne)}
-.q p{font-size:15px;margin-bottom:8px}
+.btn.ligne{background:transparent;color:var(--choco);border:1px solid var(--choco)}
+.btn.petit{display:inline-block;width:auto;padding:10px 16px;font-size:10px;margin:0}
+.btn.rouge{background:transparent;color:var(--rouge);border:1px solid var(--rouge)}
+.btn:disabled{opacity:.35}
+.duo{display:flex;gap:10px}.duo .btn{flex:1}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;justify-content:center}
+.nav a{padding:8px 14px;border-radius:30px;border:1px solid var(--ligne);color:var(--brun);text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;background:#fff}
+.nav a.on{background:var(--choco);color:#fff;border-color:var(--choco)}
+.choix{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:16px;margin-bottom:10px;font-family:Montserrat;color:var(--choco);font-size:14px;cursor:pointer}
+.choix .rond{width:22px;height:22px;border-radius:50%;border:1px solid var(--or);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.choix.sel{border-color:var(--choco);background:var(--beige)}
+.choix.sel .rond{background:var(--choco);border-color:var(--choco)}
+.choix b{display:block;font-family:Italiana;font-weight:400;font-size:19px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puce{padding:10px 15px;border-radius:30px;border:1px solid var(--ligne);background:#fff;font-size:13px;font-family:Montserrat;color:var(--choco)}
+.puce.sel{background:var(--choco);color:#fff;border-color:var(--choco)}
+.q{padding:16px 0;border-bottom:1px solid var(--ligne)}
+.q:last-child{border:0}
+.q p{font-size:14px;margin-bottom:10px}
 .on-off{display:flex;gap:8px}
-.on-off button{flex:1;padding:10px;border:1px solid var(--ligne);background:#fff;border-radius:8px;font-size:15px}
+.on-off button{flex:1;padding:11px;border:1px solid var(--ligne);background:#fff;border-radius:30px;font-size:13px;font-family:Montserrat;color:var(--choco)}
 .on-off button.sel-oui{background:var(--rouge);color:#fff;border-color:var(--rouge)}
-.on-off button.sel-non{background:var(--vert);color:#fff;border-color:var(--vert)}
-.q textarea{margin-top:8px;min-height:60px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;font-weight:400}
-.check input{width:22px;height:22px;flex-shrink:0;margin-top:1px}
-.texte-legal{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:14px;max-height:340px;overflow-y:auto}
-canvas.sig{width:100%;height:180px;border:2px dashed var(--or);border-radius:10px;background:#fff;touch-action:none;display:block}
-.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.bulle{max-width:82%;padding:10px 13px;border-radius:14px;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
-.bulle small{display:block;font-size:11px;opacity:.65;margin-top:3px}
-.bulle.moi{align-self:flex-end;background:var(--noir);color:#fff;border-bottom-right-radius:4px}
-.bulle.elle{align-self:flex-start;background:#fff;border:1px solid var(--ligne);border-bottom-left-radius:4px}
-.envoi{display:flex;gap:8px;position:sticky;bottom:10px}
-.envoi textarea{min-height:48px;height:48px}
-.envoi button{width:auto;margin:0;padding:0 18px}
-.rep{font-size:14px;padding:8px 0;border-bottom:1px solid var(--ligne)}
+.on-off button.sel-non{background:var(--choco);color:#fff;border-color:var(--choco)}
+.q textarea{margin-top:10px;min-height:60px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:14px 0;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--choco)}
+.check input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:var(--choco)}
+.approuve{background:var(--beige);border-radius:16px;padding:6px 16px;margin-top:18px}
+.doc ol,.doc ul{padding-left:20px;margin:8px 0 12px}
+.doc li{margin-bottom:9px;font-size:14px}
+.doc p{font-size:14px}
+.barre{height:3px;background:var(--ligne);border-radius:3px;margin:6px 0 20px;overflow:hidden}
+.barre i{display:block;height:100%;background:var(--or)}
+.frise{position:relative;padding-left:26px;margin:8px 0}
+.frise:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--or)}
+.frise div{position:relative;margin-bottom:16px}
+.frise div:before{content:"";position:absolute;left:-25px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--creme);border:1px solid var(--or)}
+.frise b{font-family:Italiana;font-weight:400;font-size:17px;letter-spacing:1px;text-transform:uppercase;display:block}
+.tarif{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--ligne);font-size:14px}
+.tarif:last-child{border:0}
+.tarif>span:last-child{font-family:Italiana;font-size:18px;white-space:nowrap}
+canvas.sig{width:100%;height:190px;border:1px dashed var(--or);border-radius:16px;background:#fff;touch-action:none;display:block}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.bulle{max-width:82%;padding:11px 15px;border-radius:20px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+.bulle small{display:block;font-size:10px;opacity:.6;margin-top:3px}
+.bulle.moi{align-self:flex-end;background:var(--choco);color:#fff;border-bottom-right-radius:6px}
+.bulle.elle{align-self:flex-start;background:#fff;border:1px solid var(--ligne);border-bottom-left-radius:6px}
+.envoi{display:flex;gap:8px;position:sticky;bottom:12px}
+.envoi textarea{min-height:50px;height:50px;border-radius:25px}
+.envoi button{width:auto;margin:0;padding:0 20px}
+.rep{font-size:13px;padding:9px 0;border-bottom:1px solid var(--ligne)}
 .rep b.oui{color:var(--rouge)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--noir);color:#fff;padding:12px 20px;border-radius:24px;font-size:14px;z-index:99}
-.vide{text-align:center;color:var(--gris);padding:20px;font-size:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--choco);color:#fff;padding:12px 22px;border-radius:30px;font-size:13px;z-index:99;max-width:90%;text-align:center}
+.vide{text-align:center;color:var(--gris);padding:24px;font-size:13px}
+.alerte{border-color:var(--rouge)}
 .print-only{display:none}
-@media print{header,.no-print{display:none!important}.print-only{display:block}main{padding:0}.texte-legal{max-height:none;border:0;padding:0}body{background:#fff}}
+@media print{header,.no-print{display:none!important}.print-only{display:block}main{padding:0}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
 <body>
-<header><h1>AShiiny <span>Esthétique</span></h1><div id="hdr"></div></header>
+<header><a class="logo" id="logo" href="#/">AShiiny<small>Esthétique · Brow artist</small></a><div id="hdr"></div></header>
 <main id="app"></main>
 
 <script>
@@ -71,78 +121,102 @@ const CONFIG = {
   SUPABASE_URL: 'https://hkrkztabuyghpqpbfzao.supabase.co',
   SUPABASE_KEY: 'sb_publishable_9QMpo0SnTBvP7uq_vsvqSw_SoeU_nl8',
   RESA_URL: 'https://ashiinyesthetique.simplybook.me/v2/book/category/6/count/1/provider/1/',
-  NOM: 'AShiiny Esthétique',
   WHATSAPP: 'https://wa.me/message/WHUO52DBN3BII1',
+  INSTAGRAM: '@Ashiinyesthetique',
+  NOM: 'AShiiny Esthétique',
   ADRESSE: 'AUTHENTIK CRÉATION, 46 rue Victor Hugo, 97228 Sainte-Luce, Martinique'
 };
+// Photos : à déposer sur GitHub à côté de index.html, avec exactement ces noms
+const PHOTOS = ['1E192C15-AFBD-43D1-B64F-28338E510E55.jpeg','IMG_2791.jpeg','IMG_6411.jpeg','IMG_8066.jpeg','IMG_6409.jpeg'];
+
+const TECHNIQUES = [
+  {id:'Microshading', d:"De petits points pigmentés pour un effet d'ombre diffus, semblable à un maquillage léger."},
+  {id:'Ombré Powder Brow', d:"Un dégradé plus clair à la tête du sourcil et plus soutenu vers la queue, pour un rendu poudré et structuré."},
+  {id:'Je ne sais pas encore', d:"Pas d'inquiétude : nous choisirons ensemble lors de la consultation."}
+];
+const HABITUDES = ['Tous les jours','De temps en temps','Jamais'];
+const RAISONS = ['Sourcils clairsemés ou trous','Gagner du temps le matin','Corriger une asymétrie','Sourcils trop fins ou trop clairs','Perte de poils (âge, traitement…)','Intolérance au maquillage','Intensifier mon regard','Raviver un ancien maquillage permanent'];
 
 // ci:true = contre-indication : si la cliente répond OUI, elle ne peut pas réserver et est redirigée vers WhatsApp
 const QUESTIONS = [
-  {id:'allergies', q:"Avez-vous des allergies (produits, latex, métaux, pigments, anesthésiants, médicaments) ?", d:true, ci:true},
-  {id:'traitement', q:"Suivez-vous actuellement un traitement médical ?", d:true},
-  {id:'anticoag', q:"Prenez-vous des anticoagulants, de l'aspirine ou des anti-inflammatoires ?", ci:true},
+  {id:'grossesse', q:"Êtes-vous enceinte ou allaitante ?", ci:true},
+  {id:'maladies', q:"Souffrez-vous de diabète, hémophilie, maladie cardiaque, insuffisance rénale ou hépatique ?", d:true, ci:true},
+  {id:'dermato', q:"Avez-vous une maladie dermatologique ou des chéloïdes (surtout au niveau des sourcils) ?", d:true, ci:true},
+  {id:'medicaments', q:"Êtes-vous sous antibiotique, anticoagulant ou anti-inflammatoire ?", d:true, ci:true},
   {id:'roaccutane', q:"Avez-vous pris un traitement contre l'acné (Roaccutane / isotrétinoïne) ces 12 derniers mois ?", ci:true},
-  {id:'grossesse', q:"Êtes-vous enceinte ou allaitez-vous ?", ci:true},
-  {id:'diabete', q:"Êtes-vous diabétique ?", ci:true},
-  {id:'coagulation', q:"Avez-vous des troubles de la coagulation ou de la cicatrisation ?", ci:true},
-  {id:'cheloides', q:"Avez-vous tendance à faire des cicatrices chéloïdes ?", ci:true},
-  {id:'peau', q:"Avez-vous une maladie de peau sur la zone à traiter (eczéma, psoriasis, rosacée, vitiligo…) ?", d:true, ci:true},
-  {id:'herpes', q:"Faites-vous des boutons de fièvre (herpès) ?", ci:true},
-  {id:'cardiaque', q:"Avez-vous des problèmes cardiaques, de tension ou un pacemaker ?", ci:true},
-  {id:'epilepsie', q:"Êtes-vous épileptique ?", ci:true},
+  {id:'cicatrisation', q:"Avez-vous des problèmes de cicatrisation (cicatrice hypertrophique, chéloïde ailleurs sur le corps…) ?", d:true, ci:true},
+  {id:'allergies', q:"Avez-vous des allergies connues (latex, pigments, anesthésiant…) ?", d:true, ci:true},
   {id:'immuno', q:"Suivez-vous une chimiothérapie, radiothérapie ou un traitement immunosuppresseur ?", ci:true},
-  {id:'infectieuse', q:"Êtes-vous porteuse d'une maladie infectieuse transmissible par le sang ?", ci:true},
-  {id:'injections', q:"Avez-vous eu des injections (Botox, acide hyaluronique) ou une chirurgie du visage ces 3 derniers mois ?", d:true, ci:true},
-  {id:'peeling', q:"Avez-vous fait un peeling, un laser ou un soin exfoliant sur la zone ces 4 dernières semaines ?", ci:true},
-  {id:'actifs', q:"Utilisez-vous du rétinol, des acides (AHA/BHA) ou de la vitamine C sur la zone ?"},
-  {id:'pmu', q:"Avez-vous déjà eu un maquillage semi-permanent ou un tatouage sur la zone ?", d:true, ph:"Date, technique (microblading, shading…), où, réaction éventuelle"},
-  {id:'reaction', q:"Avez-vous déjà fait une réaction à un tatouage, un maquillage permanent ou un soin des cils ?", d:true, ci:true},
-  {id:'yeux', q:"Avez-vous un problème aux yeux (conjonctivite, glaucome, chirurgie récente, lentilles) ?", d:true},
+  {id:'soins', q:"Avez-vous fait un peeling, un laser, du Botox ou un soin du visage sur la zone ces 4 dernières semaines ?", d:true, ci:true},
+  {id:'hormonal', q:"Suivez-vous un traitement hormonal ou pour la thyroïde ?", d:true},
+  {id:'herpes', q:"Avez-vous des antécédents d'herpès ?"},
+  {id:'actifs', q:"Utilisez-vous des produits exfoliants autour des sourcils (rétinol, AHA/BHA, anti-taches…) ?"},
+  {id:'pmu', q:"Avez-vous déjà eu un maquillage semi-permanent ou un microblading sur les sourcils ?", d:true, ph:"Quand, quelle technique, où ?"},
   {id:'autre', q:"Autre chose que je dois savoir ?", texte:true}
 ];
 
-const COMMUN = `Je certifie avoir rempli le questionnaire de santé de façon complète et sincère et m'engage à signaler tout changement avant le soin.
-Je comprends que le résultat dépend de mon type de peau, de mon mode de vie et du respect des soins après la prestation, et qu'il ne peut être garanti à l'identique.
-J'ai été informée des contre-indications et je déclare ne pas en présenter.
-Je m'engage à respecter les consignes de soins remises après la prestation.`;
-const CONSENTS = {
-  'Maquillage semi-permanent (microshading, lèvres, eye-liner)': `Je soussignée consens à la réalisation d'un maquillage semi-permanent par AShiiny Esthétique.
-Je comprends que cette technique consiste à introduire des pigments dans les couches superficielles de la peau à l'aide d'aiguilles stériles à usage unique.
-Je suis informée des effets possibles après le soin : rougeurs, gonflement, sensibilité, croûtes légères, et que la couleur est plus foncée les premiers jours avant de s'éclaircir.
-Je comprends que le pigment s'estompe avec le temps (environ 1 à 3 ans) et qu'une retouche est recommandée 4 à 8 semaines après le premier soin.
-Je comprends que des risques rares existent (réaction allergique, infection si les soins ne sont pas respectés, migration ou virage de couleur) et qu'un détatouage éventuel n'est pas inclus.
-J'ai validé ensemble la forme, l'épaisseur et la couleur avant le début du soin.
-${COMMUN}`,
-  'Tatouage fineline': `Je soussignée consens à la réalisation d'un tatouage fineline par AShiiny Esthétique.
-Je comprends que le tatouage est permanent et que son retrait éventuel (laser) est long, coûteux et non garanti.
-J'ai validé le dessin, la taille et l'emplacement avant le début du soin.
-Je suis informée des suites normales (rougeurs, gonflement, croûtes) et des risques rares (allergie, infection, cicatrice, diffusion de l'encre).
-Je m'engage à ne pas exposer le tatouage au soleil, à la mer, à la piscine pendant la cicatrisation.
-${COMMUN}`,
-  'Rehaussement de cils / BrowLift': `Je soussignée consens à la réalisation d'un rehaussement de cils et/ou d'un BrowLift par AShiiny Esthétique.
-Je comprends que ce soin utilise des produits chimiques (lotions de mise en forme et de fixation) et éventuellement une teinture.
-Je suis informée des risques possibles : irritation, rougeur, picotements, réaction allergique, cils ou sourcils fragilisés.
-Je m'engage à ne pas mouiller la zone pendant 24 heures et à signaler immédiatement toute gêne pendant le soin.
-${COMMUN}`,
-  'Extensions de cils': `Je soussignée consens à la pose d'extensions de cils par AShiiny Esthétique.
-Je comprends que les extensions sont collées sur mes cils naturels avec une colle spécifique et que des réactions (irritation, rougeur, gonflement, allergie à la colle) peuvent survenir.
-Je m'engage à ne pas tirer sur les extensions, à ne pas utiliser de démaquillant huileux et à les faire retirer par une professionnelle.
-${COMMUN}`,
-  'Épilation': `Je soussignée consens à la réalisation d'une épilation par AShiiny Esthétique.
-Je suis informée des réactions possibles : rougeurs, petits boutons, poils incarnés, sensibilité, et rarement brûlure ou arrachage de peau (notamment en cas de traitement à base de rétinoïdes).
-${COMMUN}`
-};
+const CONSENT_PAGES = [
+  {t:'La consultation', st:'Une étape essentielle',
+   intro:"Avant toute première pigmentation, une consultation est proposée afin de bien préparer la prestation. Elle comprend :",
+   list:["Un test de forme : traçage au crayon pour visualiser ensemble la ligne idéale selon votre morphologie et vos souhaits.",
+         "Une épilation de mise en forme pour structurer la base naturelle du sourcil.",
+         "Une analyse de la peau et de vos habitudes pour adapter la technique (Microshading ou Ombré Powder Brow).",
+         "Une explication complète du déroulement, des soins post-acte et des retouches."],
+   paras:["Cette étape permet de répondre à toutes vos questions et de garantir un résultat harmonieux et personnalisé."]},
+  {t:'Je déclare', st:'Sur l\'honneur',
+   list:["Avoir 18 ans ou plus.",
+         "Ne pas être enceinte ou allaitante.",
+         "Ne pas souffrir de diabète, hémophilie, maladie cardiaque, insuffisance rénale ou insuffisance hépatique.",
+         "Ne souffrir d'aucune maladie dermatologique ni de chéloïdes (surtout au niveau des sourcils).",
+         "Ne pas être sous antibiotique, anticoagulant ou anti-inflammatoire.",
+         "Avoir pris connaissance que la micropigmentation peut provoquer une poussée d'herpès ou une autre infection dermatologique si j'en suis porteuse.",
+         "Avoir été informée en termes suffisamment clairs pour me permettre d'arrêter mon choix, de continuer ou non l'acte.",
+         "Avoir signalé dans mon questionnaire santé tout traitement hormonal ou thyroïdien, antécédent d'herpès, problème de cicatrisation ou allergie connue."]},
+  {t:'Consentement éclairé', st:'Ce que je comprends',
+   list:["Les pigments sont implantés dans la couche superficielle de la peau à l'aide d'aiguilles stériles à usage unique.",
+         "La micropigmentation a une durée de vie pouvant varier de 9 mois à 1 an. Des retouches sont nécessaires sur le long terme.",
+         "Selon le type et la qualité de l'épiderme, il peut arriver une perte de pigment pouvant atteindre 50 % à 80 % de la couleur.",
+         "Le pigment réapparaîtra plus clair à J+15/20 à compter du jour de la prestation.",
+         "La couleur peut varier selon l'oxydation du pigment, le type de peau, les soins et l'exposition aux UV.",
+         "Un résultat trop foncé, trop clair ou irrégulier peut nécessiter plusieurs retouches.",
+         "La retouche fixatrice n'est pas comprise dans le prix de la prestation car elle n'est pas nécessaire à tout le monde.",
+         "La prestation dure de 2h00 à 2h30."]},
+  {t:'De ma responsabilité', st:'Forme et symétrie',
+   paras:["Votre « Brow Artist » est là pour vous proposer la forme idéale convenant à votre morphologie.",
+          "Il est possible de se rapprocher de la symétrie recherchée. Cependant, en fonction des volumes et de l'asymétrie naturelle de votre visage, la micropigmentation ne pourra pas combler totalement cet écart. Une asymétrie, même minime, est toujours possible.",
+          "Si vous décidez d'aller à l'encontre du tracé réalisé lors de la consultation, la professionnelle ne pourra être tenue responsable du résultat obtenu."]},
+  {t:'Précautions à prendre', st:'Avant & après',
+   groups:[
+    {h:'Avant la micropigmentation', list:["Ne pas raser ni épiler les sourcils avant la prestation (laissez pousser 3 à 4 semaines avant).","Pas de café ni d'alcool la veille et avant votre rendez-vous.","Évitez le soleil, et plus précisément le bronzage, pendant 1 semaine avant votre rendez-vous.","Dormez bien la veille de votre rendez-vous."]},
+    {h:'Dans les 10 jours suivant la micropigmentation', list:["Pas d'eau sur la zone du sourcil pendant la 1re semaine. Si de l'eau s'y dépose, tapotez avec une serviette pour enlever l'excès.","Pas de savon ni d'autre produit cosmétique sur les sourcils (maquillage, gommage, masque, crème solaire…) pendant la cicatrisation, jusqu'à 3 semaines.","Appliquer le gel réparateur Cicaplast Gel B5 de La Roche-Posay en couche très fine, au minimum 2 fois par jour (aucune autre crème).","Ne pas gratter, frotter ni arracher les croûtes.","Pas d'exposition solaire de plus de 10 minutes (pas de crème solaire) : se protéger avec un chapeau ou une casquette.","Pas de sauna, hammam, sport intense ni soin du visage.","Éviter les bains de mer et la piscine jusqu'à cicatrisation complète.","Éviter tout produit exfoliant pendant 1 mois autour des sourcils : AHA, BHA, rétinol, soins anti-imperfections, lotions exfoliantes, gommages, masques peeling et crèmes anti-taches."]}
+   ]},
+  {t:'Les retouches', st:'Un suivi essentiel',
+   paras:["Après la première prestation, une retouche fixatrice est fortement recommandée entre 4 et 8 semaines, ou dans les 5 premiers mois suivant la pose initiale. Elle permet de renforcer les pigments, de corriger d'éventuelles zones plus claires dues à la cicatrisation et de garantir un résultat net et uniforme.",
+          "Passé ce délai de 5 mois, on parle de retouche d'entretien annuelle. Elle est conseillée pour raviver la couleur, redéfinir les contours et conserver un résultat harmonieux sur le long terme.",
+          "La fréquence peut varier selon le type de peau, l'exposition au soleil ou les habitudes de soin. L'entretien et la cicatrisation des retouches suivent le même processus que la première pigmentation."]},
+  {t:'Règlement', st:'Tarifs & conditions',
+   list:["Le tarif correspond à celui affiché à l'institut, sur les réseaux sociaux et sur le site de réservation (sauf promotion) : 250 € la 1re séance.",
+         "Sur le site de réservation : acompte de 50 €, paiement total ou en 3x avec Klarna.",
+         "Sur place : le règlement se fait une fois la prestation terminée, en espèces ou par CB.",
+         "La consultation est facturée 30 € sur le site de réservation. Elle est déduite du tarif final si le rendez-vous est pris dans les 15 jours qui suivent ; au-delà, elle n'est pas déduite.",
+         "Retouche fixatrice (dans les 5 premiers mois) : à partir de 100 €. Retouche annuelle (au-delà de 5 mois) : à partir de 180 €. Retouche d'un travail extérieur : à partir de 200 €.",
+         "Toute annulation doit être faite 48 h à l'avance, sinon l'acompte ou le paiement complet est perdu."]}
+];
+const CONFIRMATION = "En signant ce dossier, je confirme avoir compris les informations fournies, avoir eu la possibilité de poser toutes mes questions, et je donne mon consentement libre et éclairé pour la réalisation d'un maquillage semi-permanent des sourcils. Je reconnais que le résultat final dépend de ma peau, de ma cicatrisation et de mon respect des soins post-acte.";
 
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
-const app = document.getElementById('app');
-const hdr = document.getElementById('hdr');
+const $ = id => document.getElementById(id);
+const app = $('app'), hdr = $('hdr');
 const BASE = location.href.split('#')[0];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fDate = d => new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const fDT = d => new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z"/></svg>';
+const sep = () => `<div class="sep">${ETOILE}</div>`;
+const img = (i, cls='') => `<img src="${esc(PHOTOS[i])}" class="${cls}" alt="Réalisation ${CONFIG.NOM}" loading="lazy" onerror="this.style.display='none'">`;
 let poll = null;
 const stopPoll = () => { if (poll) { clearInterval(poll); poll = null; } };
-function toast(m){ const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2500); }
+function toast(m){ const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2800); }
 function erreur(e){ console.error(e); toast('Oups : ' + (e.message || 'erreur')); }
 async function copier(txt){ try{ await navigator.clipboard.writeText(txt); toast('Lien copié ✓'); }catch(e){ prompt('Copie ce lien :', txt); } }
 function waLien(tel, txt){
@@ -150,13 +224,15 @@ function waLien(tel, txt){
   if (n.startsWith('0')) n = '596' + n.slice(1);
   return 'https://wa.me/' + n + '?text=' + encodeURIComponent(txt);
 }
-function blocResa(e, token){
-  if (!e.questionnaire) return `<a class="btn or" href="#/c/${token}/questionnaire">Remplir le questionnaire santé pour réserver</a>`;
-  if (e.bloque) return `<div class="card" style="border-color:var(--rouge)"><b>Échangeons avant votre rendez-vous</b><p class="muted">Certaines de vos réponses nécessitent qu'on en parle ensemble avant toute prestation. Contactez-moi sur WhatsApp, je vous réponds au plus vite.</p><a class="btn or" href="${esc(CONFIG.WHATSAPP)}" target="_blank">Me contacter sur WhatsApp</a></div>`;
-  return `<a class="btn or" href="${esc(CONFIG.RESA_URL)}" target="_blank">Réserver mon rendez-vous</a>`;
-}
 const lienCliente = token => BASE + '#/c/' + token;
 const lienNouvelle = () => BASE + '#/nouvelle';
+const pageTexte = pg => [pg.intro, ...(pg.list||[]).map((x,i)=>`${i+1}. ${x}`), ...(pg.paras||[]), ...(pg.groups||[]).flatMap(g=>[g.h, ...g.list.map(x=>'• '+x)])].filter(Boolean).join('\n');
+function pageHtml(pg){
+  return `${pg.intro?`<p>${esc(pg.intro)}</p>`:''}
+    ${pg.list?`<ol>${pg.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+    ${(pg.paras||[]).map(x=>`<p>${esc(x)}</p>`).join('')}
+    ${(pg.groups||[]).map(g=>`<h4>${esc(g.h)}</h4><ul>${g.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}`;
+}
 
 window.addEventListener('hashchange', route);
 async function route(){
@@ -164,11 +240,12 @@ async function route(){
   const p = location.hash.replace(/^#\/?/,'').split('/');
   hdr.innerHTML = '';
   try {
-    if (p[0] === 'c' && p[1]) return espaceCliente(p[1], p[2] || 'accueil');
+    if (p[0] === 'c' && p[1]) { $('logo').href = '#/c/' + p[1]; return espaceCliente(p[1], p[2] || 'accueil', p[3]); }
     if (p[0] === 'nouvelle') return pageNouvelle();
     const { data:{ session } } = await sb.auth.getSession();
     if (!session) return pageLogin();
-    hdr.innerHTML = '<button onclick="location.hash=\'#/\'">Accueil</button>';
+    $('logo').href = '#/';
+    hdr.innerHTML = '<a href="#/">Accueil</a>';
     if (p[0] === 'fiche' && p[1]) return fiche(p[1], p[2] || 'infos');
     if (p[0] === 'consent' && p[1]) return voirConsent(p[1]);
     if (p[0] === 'ajout') return ajoutCliente();
@@ -177,12 +254,12 @@ async function route(){
 }
 
 function pageLogin(){
-  app.innerHTML = `<h2>Connexion</h2><div class="card">
+  app.innerHTML = `<h1>Espace pro</h1>${sep()}<div class="card">
     <label>Email</label><input id="em" type="email" autocomplete="username">
     <label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
     <button class="btn" id="go">Se connecter</button></div>`;
-  document.getElementById('go').onclick = async () => {
-    const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
+  $('go').onclick = async () => {
+    const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
     if (error) return toast('Email ou mot de passe incorrect');
     route();
   };
@@ -193,48 +270,45 @@ async function accueilPro(){
   const [cl, msg, qs, cs] = await Promise.all([
     sb.from('clientes').select('id,prenom,nom,telephone,nouvelle_demande,created_at').order('prenom'),
     sb.from('messages').select('cliente_id').eq('auteur','cliente').eq('lu',false),
-    sb.from('questionnaires').select('cliente_id').eq('vu',false),
+    sb.from('questionnaires').select('cliente_id,reponses').eq('vu',false),
     sb.from('consentements').select('cliente_id').eq('vu',false)
   ]);
   if (cl.error) { if (cl.error.code === '42501' || /permission/i.test(cl.error.message)) toast("Ce compte n'est pas admin"); throw cl.error; }
   const alerte = {};
-  const add = (id, k) => { alerte[id] = alerte[id] || {m:0,q:0,c:0}; alerte[id][k]++; };
+  const add = (id, k) => { alerte[id] = alerte[id] || {}; alerte[id][k] = (alerte[id][k]||0) + 1; };
   (msg.data||[]).forEach(r=>add(r.cliente_id,'m'));
-  (qs.data||[]).forEach(r=>add(r.cliente_id,'q'));
+  (qs.data||[]).forEach(r=>add(r.cliente_id, r.reponses && r.reponses._ci ? 'ci' : 'q'));
   (cs.data||[]).forEach(r=>add(r.cliente_id,'c'));
   const clientes = cl.data || [];
   clientes.forEach(c => { if (c.nouvelle_demande) add(c.id,'n'); });
   const aTraiter = clientes.filter(c => alerte[c.id]);
-  const badges = a => [a.n?'<span class="badge or">Nouvelle</span>':'', a.m?`<span class="badge">${a.m} msg</span>`:'', a.q?'<span class="badge">Antécédents</span>':'', a.c?'<span class="badge">Consentement</span>':''].join(' ');
-  const ligne = c => `<a class="card row" href="#/fiche/${c.id}"><div><b>${esc(c.prenom)} ${esc(c.nom)}</b><div class="muted">${esc(c.telephone||'')}</div></div><div>${alerte[c.id]?badges(alerte[c.id]):''}</div></a>`;
+  const badges = a => [a.n?'<span class="badge or">Nouvelle</span>':'', a.ci?'<span class="badge">⚠️ Contre-ind.</span>':'', a.m?`<span class="badge choco">${a.m} msg</span>`:'', a.q?'<span class="badge choco">Santé</span>':'', a.c?'<span class="badge choco">Signé</span>':''].join(' ');
+  const ligne = c => `<a class="card row" href="#/fiche/${c.id}"><div><b>${esc(c.prenom)} ${esc(c.nom)}</b><div class="muted">${esc(c.telephone||'')}</div></div><div style="text-align:right">${alerte[c.id]?badges(alerte[c.id]):'<span style="color:var(--or)">›</span>'}</div></a>`;
   app.innerHTML = `
-    <h2>Bonjour Anaïs</h2>
-    ${aTraiter.length ? `<h3>À traiter (${aTraiter.length})</h3>${aTraiter.map(ligne).join('')}` : '<div class="card muted">Rien de nouveau ✨</div>'}
-    <div class="row" style="gap:8px;margin-top:6px">
-      <a class="btn petit" href="#/ajout">+ Cliente</a>
-      <button class="btn petit ligne" id="lienN">Lien nouvelle cliente</button>
-    </div>
-    <h3>Toutes mes clientes (${clientes.length})</h3>
-    <input id="rech" placeholder="Rechercher…" style="margin-bottom:12px">
+    <h1>Bonjour Anaïs</h1><p class="accent">Votre espace clientes</p>${sep()}
+    ${aTraiter.length ? `<h3>À traiter · ${aTraiter.length}</h3>${aTraiter.map(ligne).join('')}` : '<div class="card centre muted">Rien de nouveau ✨</div>'}
+    <div class="duo"><a class="btn" href="#/ajout">+ Cliente</a><button class="btn ligne" id="lienN">Lien nouvelle cliente</button></div>
+    <h3>Mes clientes · ${clientes.length}</h3>
+    <input id="rech" placeholder="Rechercher…" style="margin-bottom:14px">
     <div id="liste">${clientes.map(ligne).join('') || '<div class="vide">Aucune cliente pour le moment</div>'}</div>
-    <button class="btn ligne" id="out" style="margin-top:30px">Se déconnecter</button>`;
-  lienN.onclick = () => copier(lienNouvelle());
-  out.onclick = async () => { await sb.auth.signOut(); route(); };
-  rech.oninput = () => { const v = rech.value.toLowerCase(); liste.innerHTML = clientes.filter(c => (c.prenom+' '+c.nom+' '+(c.telephone||'')).toLowerCase().includes(v)).map(ligne).join(''); };
+    <button class="btn ligne" id="out" style="margin-top:34px">Se déconnecter</button>`;
+  $('lienN').onclick = () => copier(lienNouvelle());
+  $('out').onclick = async () => { await sb.auth.signOut(); route(); };
+  $('rech').oninput = () => { const v = $('rech').value.toLowerCase(); $('liste').innerHTML = clientes.filter(c => (c.prenom+' '+c.nom+' '+(c.telephone||'')).toLowerCase().includes(v)).map(ligne).join(''); };
 }
 
 function formInfos(c = {}){
   return `<label>Prénom *</label><input id="f_prenom" value="${esc(c.prenom)}">
     <label>Nom</label><input id="f_nom" value="${esc(c.nom)}">
-    <label>Téléphone</label><input id="f_tel" type="tel" value="${esc(c.telephone)}">
+    <label>Téléphone *</label><input id="f_tel" type="tel" value="${esc(c.telephone)}">
     <label>Email</label><input id="f_email" type="email" value="${esc(c.email)}">
     <label>Date de naissance</label><input id="f_naiss" type="date" value="${esc(c.date_naissance)}">`;
 }
-const lireInfos = () => ({ prenom:f_prenom.value.trim(), nom:f_nom.value.trim(), telephone:f_tel.value.trim()||null, email:f_email.value.trim()||null, date_naissance:f_naiss.value||null });
+const lireInfos = () => ({ prenom:$('f_prenom').value.trim(), nom:$('f_nom').value.trim(), telephone:$('f_tel').value.trim()||null, email:$('f_email').value.trim()||null, date_naissance:$('f_naiss').value||null });
 
 function ajoutCliente(){
-  app.innerHTML = `<h2>Nouvelle cliente</h2><div class="card">${formInfos()}<button class="btn" id="ok">Créer la fiche</button></div>`;
-  ok.onclick = async () => {
+  app.innerHTML = `<h1>Nouvelle cliente</h1>${sep()}<div class="card">${formInfos()}<button class="btn" id="ok">Créer la fiche</button></div>`;
+  $('ok').onclick = async () => {
     const d = lireInfos(); if (!d.prenom) return toast('Prénom obligatoire');
     const { data, error } = await sb.from('clientes').insert(d).select('id').single();
     if (error) return erreur(error);
@@ -242,29 +316,38 @@ function ajoutCliente(){
   };
 }
 
+function projetHtml(pr){
+  if (!pr) return '<p class="muted">Projet pas encore rempli.</p>';
+  return `<div class="rep">Technique : <b>${esc(pr.technique||'—')}</b></div>
+    <div class="rep">Se maquille les sourcils : <b>${esc(pr.habitude||'—')}</b></div>
+    <div class="rep">Pourquoi : <b>${esc((pr.raisons||[]).join(', ')||'—')}</b>${pr.autre?`<br><i>${esc(pr.autre)}</i>`:''}</div>
+    <div class="rep">Commune : <b>${esc(pr.commune||'—')}</b> · Instagram : <b>${esc(pr.instagram||'—')}</b></div>
+    <div class="rep">Identification Instagram : <b>${pr.tag==='oui'?'Oui':'Non'}</b></div>`;
+}
+
 async function fiche(id, onglet){
   const { data:c, error } = await sb.from('clientes').select('*').eq('id', id).single();
   if (error) return erreur(error);
   if (c.nouvelle_demande) await sb.from('clientes').update({nouvelle_demande:false}).eq('id', id);
-  const tabs = [['infos','Infos'],['antecedents','Antécédents'],['consent','Consentements'],['soins','Soins'],['messages','Messages']];
-  app.innerHTML = `<h2>${esc(c.prenom)} ${esc(c.nom)}</h2>
-    <div class="tabs">${tabs.map(([k,l])=>`<a href="#/fiche/${id}/${k}" class="${k===onglet?'on':''}">${l}</a>`).join('')}</div><div id="zone"></div>`;
-  const z = document.getElementById('zone');
+  const tabs = [['infos','Infos'],['antecedents','Santé'],['consent','Consentement'],['soins','Fiche technique'],['messages','Messages']];
+  app.innerHTML = `<h1>${esc(c.prenom)} ${esc(c.nom)}</h1>${sep()}
+    <div class="nav">${tabs.map(([k,l])=>`<a href="#/fiche/${id}/${k}" class="${k===onglet?'on':''}">${l}</a>`).join('')}</div><div id="zone"></div>`;
+  const z = $('zone');
 
   if (onglet === 'infos') {
     const lien = lienCliente(c.token);
-    const msgWa = `Bonjour ${c.prenom} ! Voici ton espace personnel ${CONFIG.NOM} pour remplir ton questionnaire santé, signer ton consentement et m'écrire : ${lien}`;
-    z.innerHTML = `<div class="card"><b>Espace personnel de la cliente</b><p class="muted">Questionnaire, consentement et messages</p>
+    const msgWa = `Bonjour ${c.prenom} ✨ Voici ton espace personnel ${CONFIG.NOM} pour préparer ton maquillage semi-permanent des sourcils : ${lien}`;
+    z.innerHTML = `<div class="card"><h2>Son espace</h2><p class="muted">Projet, questionnaire santé, consentement et messages.</p>
       <a class="btn or" href="${esc(waLien(c.telephone, msgWa))}" target="_blank">Envoyer le lien par WhatsApp</a>
-      <button class="btn ligne" id="cp">Copier le lien</button>
-      <a class="btn ligne" href="#/c/${c.token}">Remplir avec elle sur mon téléphone</a></div>
-      <div class="card">${formInfos(c)}<label>Notes privées</label><textarea id="f_notes">${esc(c.notes)}</textarea>
+      <div class="duo"><button class="btn ligne" id="cp">Copier le lien</button><a class="btn ligne" href="#/c/${c.token}">Remplir avec elle</a></div></div>
+      <div class="card"><h2>Son projet</h2>${projetHtml(c.projet)}</div>
+      <div class="card"><h2>Coordonnées</h2>${formInfos(c)}<label>Notes privées</label><textarea id="f_notes">${esc(c.notes)}</textarea>
       <button class="btn" id="save">Enregistrer</button></div>
-      <button class="btn rouge" id="del">Supprimer la cliente et toutes ses données</button>`;
-    cp.onclick = () => copier(lien);
-    save.onclick = async () => { const d = lireInfos(); d.notes = f_notes.value; if(!d.prenom) return toast('Prénom obligatoire');
+      <button class="btn rouge" id="del">Supprimer la cliente et ses données</button>`;
+    $('cp').onclick = () => copier(lien);
+    $('save').onclick = async () => { const d = lireInfos(); d.notes = $('f_notes').value; if(!d.prenom) return toast('Prénom obligatoire');
       const { error } = await sb.from('clientes').update(d).eq('id', id); error ? erreur(error) : toast('Enregistré ✓'); };
-    del.onclick = async () => { if (!confirm(`Supprimer définitivement ${c.prenom} ${c.nom} et toutes ses données ?`)) return;
+    $('del').onclick = async () => { if (!confirm(`Supprimer définitivement ${c.prenom} ${c.nom} et toutes ses données ?`)) return;
       const { error } = await sb.from('clientes').delete().eq('id', id); if (error) return erreur(error); location.hash = '#/'; };
   }
 
@@ -272,12 +355,12 @@ async function fiche(id, onglet){
     const { data:qs } = await sb.from('questionnaires').select('*').eq('cliente_id', id).order('created_at',{ascending:false});
     await sb.from('questionnaires').update({vu:true}).eq('cliente_id', id).eq('vu', false);
     if (!qs || !qs.length) { z.innerHTML = '<div class="vide">Pas encore de questionnaire rempli.</div>'; return; }
-    z.innerHTML = qs.map((q,i) => `<div class="card"><div class="row"><b>${i===0?'Dernier questionnaire':'Ancien questionnaire'}</b><span class="muted">${fDate(q.created_at)}</span></div>
-      ${q.reponses._ci ? `<div class="badge" style="display:inline-block;margin:8px 0">⚠️ Contre-indication : réservation bloquée</div>${i===0?'<button class="btn petit ligne" id="debloq" style="margin:0 0 8px 8px">Débloquer</button>':''}` : ''}
+    z.innerHTML = qs.map((q,i) => `<div class="card"><div class="row"><h2 style="margin:0">${i===0?'Dernier':'Ancien'}</h2><span class="muted">${fDate(q.created_at)}</span></div>
+      ${q.reponses._ci ? `<div style="margin:12px 0"><span class="badge">⚠️ Contre-indication : réservation bloquée</span> ${i===0?'<button class="btn petit ligne" id="debloq" style="margin-left:6px">Débloquer</button>':''}</div>` : ''}
       ${QUESTIONS.map(Q => { const r = q.reponses[Q.id]; if (!r) return '';
         if (Q.texte) return r.d ? `<div class="rep">${esc(Q.q)}<br><b>${esc(r.d)}</b></div>` : '';
         return `<div class="rep">${esc(Q.q)} <b class="${r.r==='oui'?'oui':''}">${r.r==='oui'?'OUI':'Non'}</b>${r.d?`<br><i>${esc(r.d)}</i>`:''}</div>`; }).join('')}</div>`).join('');
-    const db = document.getElementById('debloq');
+    const db = $('debloq');
     if (db) db.onclick = async () => { if (!confirm('Autoriser cette cliente à réserver ?')) return;
       const { error } = await sb.from('questionnaires').update({ reponses: { ...qs[0].reponses, _ci: false } }).eq('id', qs[0].id);
       if (error) return erreur(error); toast('Réservation débloquée ✓'); route(); };
@@ -286,19 +369,19 @@ async function fiche(id, onglet){
   if (onglet === 'consent') {
     const { data:cs } = await sb.from('consentements').select('id,prestation,created_at').eq('cliente_id', id).order('created_at',{ascending:false});
     await sb.from('consentements').update({vu:true}).eq('cliente_id', id).eq('vu', false);
-    z.innerHTML = (cs && cs.length) ? cs.map(x => `<a class="card row" href="#/consent/${x.id}"><div><b>${esc(x.prestation)}</b><div class="muted">Signé le ${fDT(x.created_at)}</div></div><span>›</span></a>`).join('') : '<div class="vide">Aucun consentement signé.</div>';
+    z.innerHTML = (cs && cs.length) ? cs.map(x => `<a class="card row" href="#/consent/${x.id}"><div><b>${esc(x.prestation)}</b><div class="muted">Signé le ${fDT(x.created_at)}</div></div><span style="color:var(--or)">›</span></a>`).join('') : '<div class="vide">Aucun consentement signé.</div>';
   }
 
   if (onglet === 'soins') {
     const { data:ss } = await sb.from('soins').select('*').eq('cliente_id', id).order('date_soin',{ascending:false});
-    z.innerHTML = `<div class="card"><b>Ajouter un soin</b>
+    z.innerHTML = `<div class="card"><h2>Ajouter une séance</h2>
       <label>Date</label><input id="s_date" type="date" value="${new Date().toISOString().slice(0,10)}">
-      <label>Prestation</label><select id="s_pre">${Object.keys(CONSENTS).map(k=>`<option>${esc(k)}</option>`).join('')}<option>Retouche</option><option>Autre</option></select>
-      <label>Pigments / produits / technique</label><input id="s_pig">
-      <label>Notes</label><textarea id="s_notes"></textarea><button class="btn" id="addS">Ajouter</button></div>
+      <label>Prestation</label><select id="s_pre"><option>Consultation</option><option>Microshading</option><option>Ombré Powder Brow</option><option>Retouche fixatrice</option><option>Retouche annuelle</option><option>Retouche extérieure</option></select>
+      <label>Pigment(s) utilisé(s)</label><input id="s_pig">
+      <label>Correcteur(s) / notes</label><textarea id="s_notes"></textarea><button class="btn" id="addS">Ajouter</button></div>
       ${(ss||[]).map(s => `<div class="card"><div class="row"><b>${esc(s.prestation)}</b><span class="muted">${fDate(s.date_soin)}</span></div>
         ${s.pigments?`<div class="muted">Pigments : ${esc(s.pigments)}</div>`:''}${s.notes?`<p style="white-space:pre-wrap;margin-top:6px">${esc(s.notes)}</p>`:''}</div>`).join('')}`;
-    addS.onclick = async () => { const { error } = await sb.from('soins').insert({cliente_id:id, date_soin:s_date.value, prestation:s_pre.value, pigments:s_pig.value, notes:s_notes.value});
+    $('addS').onclick = async () => { const { error } = await sb.from('soins').insert({cliente_id:id, date_soin:$('s_date').value, prestation:$('s_pre').value, pigments:$('s_pig').value, notes:$('s_notes').value});
       if (error) return erreur(error); route(); };
   }
 
@@ -308,13 +391,13 @@ async function fiche(id, onglet){
     const charger = async () => {
       const { data } = await sb.from('messages').select('*').eq('cliente_id', id).order('created_at');
       if (!data || data.length === nb) return; nb = data.length;
-      chat.innerHTML = data.length ? data.map(m => `<div class="bulle ${m.auteur==='pro'?'moi':'elle'}">${esc(m.contenu)}<small>${fDT(m.created_at)}</small></div>`).join('') : '<div class="vide">Aucun message</div>';
+      $('chat').innerHTML = data.length ? data.map(m => `<div class="bulle ${m.auteur==='pro'?'moi':'elle'}">${esc(m.contenu)}<small>${fDT(m.created_at)}</small></div>`).join('') : '<div class="vide">Aucun message</div>';
       window.scrollTo(0, document.body.scrollHeight);
       await sb.from('messages').update({lu:true}).eq('cliente_id', id).eq('auteur','cliente').eq('lu',false);
     };
-    env.onclick = async () => { const t = txt.value.trim(); if (!t) return; env.disabled = true;
-      const { error } = await sb.from('messages').insert({cliente_id:id, auteur:'pro', contenu:t}); env.disabled = false;
-      if (error) return erreur(error); txt.value=''; charger(); };
+    $('env').onclick = async () => { const t = $('txt').value.trim(); if (!t) return; $('env').disabled = true;
+      const { error } = await sb.from('messages').insert({cliente_id:id, auteur:'pro', contenu:t}); $('env').disabled = false;
+      if (error) return erreur(error); $('txt').value=''; charger(); };
     await charger(); poll = setInterval(charger, 8000);
   }
 }
@@ -323,140 +406,239 @@ async function voirConsent(id){
   const { data:x, error } = await sb.from('consentements').select('*, clientes(prenom,nom,date_naissance,telephone)').eq('id', id).single();
   if (error) return erreur(error);
   const c = x.clientes || {};
-  app.innerHTML = `<div class="no-print row" style="margin-bottom:12px"><a class="btn petit ligne" href="#/fiche/${x.cliente_id}/consent">‹ Retour</a><button class="btn petit" onclick="window.print()">Imprimer / PDF</button></div>
-    <div class="print-only" style="font-family:Georgia,serif;font-size:20px">${esc(CONFIG.NOM)}</div><div class="print-only muted">${esc(CONFIG.ADRESSE)}</div>
-    <h2>Consentement éclairé</h2>
+  app.innerHTML = `<div class="no-print duo" style="margin-bottom:16px"><a class="btn ligne" href="#/fiche/${x.cliente_id}/consent">‹ Retour</a><button class="btn" onclick="window.print()">Imprimer / PDF</button></div>
+    <div class="print-only centre"><div class="logo">AShiiny<small>${esc(CONFIG.INSTAGRAM)}</small></div><p class="muted">${esc(CONFIG.ADRESSE)}</p></div>
+    <h1>Consentement éclairé</h1>${sep()}
     <div class="card"><b>${esc(x.prestation)}</b><div class="muted">Cliente : ${esc(c.prenom)} ${esc(c.nom)}${c.date_naissance?' – née le '+fDate(c.date_naissance):''}</div></div>
-    <div class="texte-legal">${esc(x.texte)}</div>
-    <div class="card" style="margin-top:12px">Signé électroniquement par <b>${esc(x.nom_signataire)}</b> le ${new Date(x.created_at).toLocaleString('fr-FR')}<br>
-    <img src="${esc(x.signature)}" style="max-width:100%;height:140px;object-fit:contain;margin-top:8px"></div>`;
+    <div class="card doc" style="white-space:pre-wrap;font-size:13px">${esc(x.texte)}</div>
+    <div class="card">Signé électroniquement par <b>${esc(x.nom_signataire)}</b> le ${new Date(x.created_at).toLocaleString('fr-FR')}<br>
+    <img src="${esc(x.signature)}" style="max-width:100%;height:150px;object-fit:contain;margin-top:8px"></div>`;
 }
 
 function pageNouvelle(){
-  app.innerHTML = `<h2>Bienvenue ✨</h2><p class="muted" style="margin-bottom:12px">Créez votre espace personnel ${esc(CONFIG.NOM)} pour préparer votre rendez-vous et échanger avec moi.</p>
-    <div class="card">${formInfos()}<label>Votre demande (prestation souhaitée, questions…)</label><textarea id="f_msg"></textarea>
+  app.innerHTML = `<div class="hero">${img(0)}<div class="voile"><div class="titre">Maquillage<br>semi-permanent</div><div class="accent">des sourcils</div></div></div>
+    <p class="accent">Créez votre espace personnel pour préparer votre projet sourcils en toute sérénité.</p>${sep()}
+    <div class="card">${formInfos()}<label>Un mot pour moi (facultatif)</label><textarea id="f_msg" placeholder="Vos questions, vos envies…"></textarea>
     <label class="check"><input type="checkbox" id="maj"> Je certifie être majeure.</label>
     <label class="check"><input type="checkbox" id="rgpd"> J'accepte que mes informations soient conservées par ${esc(CONFIG.NOM)} uniquement pour le suivi de mes soins. Je peux demander leur suppression à tout moment.</label>
     <button class="btn" id="ok">Créer mon espace</button></div>`;
-  ok.onclick = async () => {
+  $('ok').onclick = async () => {
     const d = lireInfos();
     if (!d.prenom || !d.telephone) return toast('Prénom et téléphone obligatoires');
-    if (!maj.checked || !rgpd.checked) return toast('Merci de cocher les deux cases');
-    ok.disabled = true;
-    const { data:token, error } = await sb.rpc('nouvelle_demande', { p_prenom:d.prenom, p_nom:d.nom, p_tel:d.telephone, p_email:d.email, p_naissance:d.date_naissance, p_message:f_msg.value });
-    ok.disabled = false;
+    if (!$('maj').checked || !$('rgpd').checked) return toast('Merci de cocher les deux cases');
+    $('ok').disabled = true;
+    const { data:token, error } = await sb.rpc('nouvelle_demande', { p_prenom:d.prenom, p_nom:d.nom, p_tel:d.telephone, p_email:d.email, p_naissance:d.date_naissance, p_message:$('f_msg').value });
+    $('ok').disabled = false;
     if (error) return erreur(error);
     try { localStorage.setItem('ashiiny_token', token); } catch(e){}
     location.hash = '#/c/' + token + '/bienvenue';
   };
 }
 
-async function espaceCliente(token, onglet){
+function blocResa(e, token){
+  const lien = (k, t) => `<a class="btn" href="#/c/${token}/${k}">${t}</a>`;
+  if (!e.projet) return lien('projet', 'Compléter mon projet');
+  if (!e.questionnaire) return lien('questionnaire', 'Remplir le questionnaire santé');
+  if (e.bloque) return `<div class="card alerte"><h2>Échangeons d'abord</h2><p>Certaines de vos réponses nécessitent qu'on en parle ensemble avant toute prestation. Écrivez-moi sur WhatsApp, je vous réponds au plus vite.</p><a class="btn or" href="${esc(CONFIG.WHATSAPP)}" target="_blank">Me contacter sur WhatsApp</a></div>`;
+  if (!e.consentements.length) return lien('consentement/0', 'Lire et signer le consentement');
+  return `<a class="btn or" href="${esc(CONFIG.RESA_URL)}" target="_blank">Réserver mon rendez-vous</a>`;
+}
+
+const consentLu = {};
+
+async function espaceCliente(token, onglet, sous){
   const { data:e, error } = await sb.rpc('espace_cliente', { p_token: token });
   if (error) return erreur(error);
   if (!e) { app.innerHTML = '<div class="vide">Ce lien n\'est pas valide. Contactez-moi pour en recevoir un nouveau.</div>'; return; }
-  const tabs = [['accueil','Accueil'],['questionnaire','Questionnaire santé'],['consentement','Consentement'],['messages','Messages']];
-  app.innerHTML = `<div class="tabs">${tabs.map(([k,l])=>`<a href="#/c/${token}/${k}" class="${k===onglet?'on':''}">${l}</a>`).join('')}</div><div id="zone"></div>`;
-  const z = document.getElementById('zone');
+  const nav = [['accueil','Mon espace'],['decouvrir','Découvrir'],['messages','Messages']];
+  app.innerHTML = `<div class="nav no-print">${nav.map(([k,l])=>`<a href="#/c/${token}/${k}" class="${k===onglet||(onglet==='bienvenue'&&k==='accueil')?'on':''}">${l}</a>`).join('')}</div><div id="zone"></div>`;
+  const z = $('zone');
 
   if (onglet === 'accueil' || onglet === 'bienvenue') {
-    z.innerHTML = `<h2>Bonjour ${esc(e.prenom)} ✨</h2>
-      ${onglet==='bienvenue'?`<div class="card" style="border-color:var(--or)"><b>Votre espace est créé !</b><p class="muted">Gardez bien ce lien (ajoutez-le à vos favoris) pour revenir ici.</p><button class="btn petit ligne" id="cp" style="margin-top:8px">Copier mon lien</button></div>`:''}
-      <a class="card row" href="#/c/${token}/questionnaire"><div><b>Questionnaire santé</b><div class="muted">${e.questionnaire?'Rempli ✓ (vous pouvez le mettre à jour)':'À remplir avant votre rendez-vous'}</div></div><span>${e.questionnaire?'✓':'›'}</span></a>
-      <a class="card row" href="#/c/${token}/consentement"><div><b>Consentement éclairé</b><div class="muted">${e.consentements.length?'Dernier signé : '+esc(e.consentements[0].prestation):'À signer avant votre soin'}</div></div><span>${e.consentements.length?'✓':'›'}</span></a>
-      <a class="card row" href="#/c/${token}/messages"><div><b>Messages</b><div class="muted">Posez-moi vos questions</div></div><span>›</span></a>
+    const etapes = [
+      {k:'decouvrir', t:'Découvrir la prestation', s:'Techniques, déroulé, tarifs', ok:!!e.projet},
+      {k:'projet', t:'Mon projet sourcils', s:'Technique & motivations', ok:!!e.projet},
+      {k:'questionnaire', t:'Questionnaire santé', s:'Pour votre sécurité', ok:e.questionnaire},
+      {k:'consentement/0', t:'Consentement éclairé', s:'Lire, approuver, signer', ok:e.consentements.length>0}
+    ];
+    z.innerHTML = `<div class="hero">${img(0)}<div class="voile"><div class="titre">Bonjour ${esc(e.prenom)}</div><div class="accent">Votre projet sourcils commence ici</div></div></div>
+      ${onglet==='bienvenue'?`<div class="card centre"><h2>Votre espace est créé ✨</h2><p class="muted">Gardez ce lien précieusement (ajoutez-le à vos favoris) pour revenir ici à tout moment.</p><button class="btn petit ligne" id="cp">Copier mon lien</button></div>`:''}
+      <h3>Vos étapes</h3>
+      ${etapes.map((x,i)=>`<a class="card etape ${x.ok?'ok':''}" href="#/c/${token}/${x.k}"><div class="num">${x.ok?'✓':i+1}</div><div><b>${x.t}</b><span class="muted">${x.s}</span></div><span class="fl">›</span></a>`).join('')}
+      ${sep()}
       ${blocResa(e, token)}
-      <p class="muted" style="text-align:center;margin-top:14px">${esc(CONFIG.ADRESSE)}</p>`;
-    if (onglet==='bienvenue') cp.onclick = () => copier(lienCliente(token));
+      <a class="btn ligne" href="#/c/${token}/messages">Une question ? Écrivez-moi</a>
+      <p class="muted centre" style="margin-top:24px">${esc(CONFIG.ADRESSE)}<br>${esc(CONFIG.INSTAGRAM)}</p>`;
+    if (onglet==='bienvenue') $('cp').onclick = () => copier(lienCliente(token));
+  }
+
+  if (onglet === 'decouvrir') {
+    z.innerHTML = `<h1>Le maquillage<br>semi-permanent</h1><p class="accent">des sourcils</p>${sep()}
+      <div class="galerie">${PHOTOS.map((_,i)=>img(i)).join('')}</div>
+      <h3>Qu'est-ce que c'est ?</h3>
+      <p>Une technique de dermopigmentation qui consiste à introduire des pigments dans la couche superficielle de la peau à l'aide de micro-aiguilles. Elle permet de redéfinir la ligne des sourcils, combler les zones clairsemées, corriger une asymétrie ou simplement intensifier le regard, de façon naturelle et durable.</p>
+      <h3>Les techniques</h3>
+      <div class="card"><h2>Microshading</h2><p>De petits points pigmentés créent un effet d'ombre diffus, semblable à un maquillage léger.</p></div>
+      <div class="card"><h2>Ombré Powder Brow</h2><p>Un rendu obtenu grâce au Microshading : dégradé plus clair à la tête du sourcil et plus soutenu vers la queue, pour un résultat poudré et structuré.</p></div>
+      <p class="muted centre">Ces techniques s'adaptent à tous les types de peau, pour un rendu plus ou moins marqué selon vos préférences.</p>
+      <h3>Comment ça se déroule</h3>
+      <div class="frise">
+        <div><b>La consultation</b>Test de forme au crayon, épilation de mise en forme, analyse de votre peau et explication complète.</div>
+        <div><b>Le jour J</b>Validation du tracé ensemble, puis pigmentation. Comptez 2h00 à 2h30.</div>
+        <div><b>La cicatrisation</b>7 à 10 jours. Les sourcils paraissent plus foncés puis s'éclaircissent d'environ 30 à 40 %. Ne grattez pas les petites croûtes.</div>
+        <div><b>La retouche</b>Recommandée entre 4 et 8 semaines pour fixer et uniformiser le résultat.</div>
+      </div>
+      <h3>Tarifs</h3>
+      <div class="card">
+        <div class="tarif"><span>Consultation <span class="muted">(déduite si RDV sous 15 j)</span></span><span>30 €</span></div>
+        <div class="tarif"><span>1re séance</span><span>250 €</span></div>
+        <div class="tarif"><span>Retouche fixatrice <span class="muted">(– de 5 mois)</span></span><span>dès 100 €</span></div>
+        <div class="tarif"><span>Retouche annuelle</span><span>dès 180 €</span></div>
+        <div class="tarif"><span>Retouche travail extérieur</span><span>dès 200 €</span></div>
+        <p class="muted" style="margin-top:10px">Acompte de 50 € à la réservation · Paiement en 3x possible avec Klarna</p>
+      </div>
+      <h3>Avant votre rendez-vous</h3>
+      <div class="card doc"><ul><li>Laissez pousser vos sourcils 3 à 4 semaines (ni rasage, ni épilation).</li><li>Pas de café ni d'alcool la veille et le jour J.</li><li>Évitez le soleil et le bronzage la semaine précédente.</li><li>Dormez bien la veille.</li></ul></div>
+      <a class="btn" href="#/c/${token}/projet">Commencer mon projet</a>`;
+  }
+
+  if (onglet === 'projet') {
+    const pr = Object.assign({ raisons:[], tag:'' }, e.projet || {});
+    z.innerHTML = `<h1>Mon projet</h1><p class="accent">Parlez-moi de vos sourcils</p>${sep()}
+      <h3>La technique qui vous attire</h3>
+      <div id="tech">${TECHNIQUES.map(t=>`<button class="choix ${pr.technique===t.id?'sel':''}" data-v="${esc(t.id)}"><span class="rond">✓</span><span><b>${esc(t.id)}</b>${esc(t.d)}</span></button>`).join('')}</div>
+      <h3>Vous maquillez-vous les sourcils ?</h3>
+      <div class="puces" id="hab">${HABITUDES.map(h=>`<button class="puce ${pr.habitude===h?'sel':''}" data-v="${esc(h)}">${esc(h)}</button>`).join('')}</div>
+      <h3>Pourquoi le maquillage semi-permanent ?</h3>
+      <p class="muted">Plusieurs choix possibles</p>
+      <div class="puces" id="rai">${RAISONS.map(r=>`<button class="puce ${pr.raisons.includes(r)?'sel':''}" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+      <label>Autre raison</label><input id="autre" value="${esc(pr.autre)}">
+      <h3>Pour mieux vous connaître</h3>
+      <label>Commune</label><input id="commune" value="${esc(pr.commune)}">
+      <label>Instagram</label><input id="insta" placeholder="@votrecompte" value="${esc(pr.instagram)}">
+      <label>J'accepte d'être identifiée en story / post Instagram</label>
+      <div class="puces" id="tag"><button class="puce ${pr.tag==='oui'?'sel':''}" data-v="oui">Oui avec plaisir</button><button class="puce ${pr.tag==='non'?'sel':''}" data-v="non">Non merci</button></div>
+      <button class="btn" id="ok">Continuer</button>`;
+    const simple = (zone, cle) => z.querySelectorAll(`#${zone} [data-v]`).forEach(b => b.onclick = () => { pr[cle] = b.dataset.v; z.querySelectorAll(`#${zone} [data-v]`).forEach(x=>x.classList.toggle('sel', x===b)); });
+    simple('tech','technique'); simple('hab','habitude'); simple('tag','tag');
+    z.querySelectorAll('#rai [data-v]').forEach(b => b.onclick = () => { const v=b.dataset.v; pr.raisons = pr.raisons.includes(v) ? pr.raisons.filter(x=>x!==v) : [...pr.raisons, v]; b.classList.toggle('sel'); });
+    $('ok').onclick = async () => {
+      if (!pr.technique) return toast('Choisissez une technique');
+      if (!pr.habitude) return toast('Dites-moi si vous vous maquillez les sourcils');
+      if (!pr.raisons.length && !$('autre').value.trim()) return toast('Indiquez au moins une raison');
+      if (!pr.tag) return toast('Répondez à la question Instagram');
+      const projet = { technique:pr.technique, habitude:pr.habitude, raisons:pr.raisons, autre:$('autre').value.trim(), commune:$('commune').value.trim(), instagram:$('insta').value.trim(), tag:pr.tag };
+      $('ok').disabled = true;
+      const { error } = await sb.rpc('enregistrer_projet', { p_token: token, p_projet: projet });
+      $('ok').disabled = false;
+      if (error) return erreur(error);
+      toast('Projet enregistré ✓'); location.hash = '#/c/' + token + '/questionnaire';
+    };
   }
 
   if (onglet === 'questionnaire') {
     const rep = {};
-    z.innerHTML = `<h2>Questionnaire santé</h2><p class="muted">Ces informations sont confidentielles et servent uniquement à assurer votre sécurité pendant le soin.</p>
+    z.innerHTML = `<h1>Questionnaire santé</h1><p class="accent">Confidentiel · pour votre sécurité</p>${sep()}
       <div class="card">${QUESTIONS.map(Q => Q.texte
         ? `<div class="q"><p>${esc(Q.q)}</p><textarea data-t="${Q.id}"></textarea></div>`
         : `<div class="q"><p>${esc(Q.q)}</p><div class="on-off"><button data-q="${Q.id}" data-v="oui">Oui</button><button data-q="${Q.id}" data-v="non">Non</button></div>
-           ${Q.d?`<textarea data-d="${Q.id}" placeholder="${esc(Q.ph||'Précisez si oui')}" style="display:none"></textarea>`:''}</div>`).join('')}
-      <label class="check"><input type="checkbox" id="sinc"> Je certifie avoir répondu de façon complète et sincère.</label>
-      <button class="btn" id="ok">Envoyer</button></div>`;
+           ${Q.d?`<textarea data-d="${Q.id}" placeholder="${esc(Q.ph||'Précisez')}" style="display:none"></textarea>`:''}</div>`).join('')}
+      <label class="check"><input type="checkbox" id="sinc"> Je certifie avoir répondu de façon complète et sincère.</label></div>
+      <button class="btn" id="ok">Envoyer</button>`;
     z.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
       const id = b.dataset.q, v = b.dataset.v; rep[id] = v;
       z.querySelectorAll(`[data-q="${id}"]`).forEach(x => x.className = '');
       b.className = 'sel-' + v;
       const d = z.querySelector(`[data-d="${id}"]`); if (d) d.style.display = v === 'oui' ? 'block' : 'none';
     });
-    ok.onclick = async () => {
+    $('ok').onclick = async () => {
       const manque = QUESTIONS.filter(Q => !Q.texte && !rep[Q.id]);
       if (manque.length) return toast(`Il reste ${manque.length} question(s) sans réponse`);
-      if (!sinc.checked) return toast('Merci de cocher la case de certification');
+      if (!$('sinc').checked) return toast('Merci de cocher la case de certification');
       const out = {};
       QUESTIONS.forEach(Q => {
         if (Q.texte) out[Q.id] = { d: z.querySelector(`[data-t="${Q.id}"]`).value.trim() };
         else { const d = z.querySelector(`[data-d="${Q.id}"]`); out[Q.id] = { r: rep[Q.id], d: (rep[Q.id]==='oui' && d) ? d.value.trim() : '' }; }
       });
       out._ci = QUESTIONS.some(Q => Q.ci && rep[Q.id] === 'oui');
-      ok.disabled = true;
+      $('ok').disabled = true;
       const { error } = await sb.rpc('envoyer_questionnaire', { p_token: token, p_reponses: out });
-      ok.disabled = false;
+      $('ok').disabled = false;
       if (error) return erreur(error);
-      toast('Merci, c\'est envoyé ✓'); location.hash = '#/c/' + token + (out._ci ? '/accueil' : '/consentement');
+      toast('Merci, c\'est envoyé ✓'); location.hash = '#/c/' + token + (out._ci ? '/accueil' : '/consentement/0');
     };
   }
 
-  if (onglet === 'consentement' && e.bloque) { z.innerHTML = `<h2>Consentement éclairé</h2>${blocResa(e, token)}`; return; }
   if (onglet === 'consentement') {
-    z.innerHTML = `<h2>Consentement éclairé</h2>
-      ${!e.questionnaire?`<div class="card" style="border-color:var(--rouge)">Merci de remplir d'abord le <a href="#/c/${token}/questionnaire">questionnaire santé</a>.</div>`:''}
-      <label>Prestation</label><select id="pre">${Object.keys(CONSENTS).map(k=>`<option>${esc(k)}</option>`).join('')}</select>
-      <label>Veuillez lire attentivement</label><div class="texte-legal" id="txtL"></div>
-      <label class="check"><input type="checkbox" id="c1"> J'ai lu et compris ce document, et j'ai pu poser toutes mes questions.</label>
-      <label class="check"><input type="checkbox" id="c2"> Je certifie être majeure.</label>
-      <label class="check"><input type="checkbox" id="c3"> J'accepte que mes données (y compris de santé) soient conservées par ${esc(CONFIG.NOM)} uniquement pour le suivi de mes soins.</label>
-      <label class="check"><input type="checkbox" id="c4"> J'autorise les photos avant/après pour les réseaux sociaux de ${esc(CONFIG.NOM)} (facultatif).</label>
+    if (e.bloque) { z.innerHTML = `<h1>Consentement</h1>${sep()}${blocResa(e, token)}`; return; }
+    if (!e.questionnaire) { z.innerHTML = `<h1>Consentement</h1>${sep()}<div class="card centre"><p>Merci de remplir d'abord votre questionnaire santé.</p></div>${blocResa(e, token)}`; return; }
+    const N = CONSENT_PAGES.length;
+    const lu = consentLu[token] = consentLu[token] || new Set();
+    let n = Math.max(0, Math.min(N, parseInt(sous) || 0));
+    let premier = 0; while (premier < N && lu.has(premier)) premier++;
+    if (n > premier) { location.hash = `#/c/${token}/consentement/${premier}`; return; }
+    const progres = `<p class="muted centre">Étape ${n+1} sur ${N+1}</p><div class="barre"><i style="width:${(n+1)/(N+1)*100}%"></i></div>`;
+
+    if (n < N) {
+      const pg = CONSENT_PAGES[n];
+      z.innerHTML = `${progres}<h1>${esc(pg.t)}</h1>${pg.st?`<p class="accent">${esc(pg.st)}</p>`:''}${sep()}
+        <div class="card doc">${pageHtml(pg)}</div>
+        <div class="approuve"><label class="check"><input type="checkbox" id="lu" ${lu.has(n)?'checked':''}> J'ai lu et j'approuve</label></div>
+        <div class="duo">${n>0?`<a class="btn ligne" href="#/c/${token}/consentement/${n-1}">Précédent</a>`:''}<button class="btn" id="suiv" ${lu.has(n)?'':'disabled'}>Suivant</button></div>`;
+      $('lu').onchange = () => { $('suiv').disabled = !$('lu').checked; if (!$('lu').checked) lu.delete(n); };
+      $('suiv').onclick = () => { lu.add(n); location.hash = `#/c/${token}/consentement/${n+1}`; };
+      return;
+    }
+
+    z.innerHTML = `${progres}<h1>Signature</h1><p class="accent">Dernière étape</p>${sep()}
+      <div class="card"><p>${esc(CONFIRMATION)}</p></div>
+      <div class="approuve">
+        <label class="check"><input type="checkbox" id="c1"> Je certifie être majeure.</label>
+        <label class="check"><input type="checkbox" id="c2"> J'accepte que mes données (y compris de santé) soient conservées par ${esc(CONFIG.NOM)} uniquement pour le suivi de mes soins.</label>
+      </div>
       <label>Nom et prénom</label><input id="nomS">
       <label>Signature (avec le doigt)</label><canvas class="sig" id="sig"></canvas>
-      <button class="btn petit ligne" id="eff" style="margin-top:8px">Effacer</button>
-      <button class="btn" id="ok">Signer</button>`;
-    const majTxt = () => txtL.textContent = CONSENTS[pre.value];
-    pre.onchange = majTxt; majTxt();
-    const cv = document.getElementById('sig'), ctx = cv.getContext('2d');
+      <div class="duo"><a class="btn ligne" href="#/c/${token}/consentement/${N-1}">Précédent</a><button class="btn ligne" id="eff">Effacer</button></div>
+      <button class="btn" id="ok">Signer mon consentement</button>`;
+    const cv = $('sig'), ctx = cv.getContext('2d');
     const r = window.devicePixelRatio || 1;
     cv.width = cv.offsetWidth * r; cv.height = cv.offsetHeight * r; ctx.scale(r, r);
-    ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#4A302B';
     let dessine = false, vide = true;
     const pos = ev => { const b = cv.getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; };
     cv.onpointerdown = ev => { dessine = true; vide = false; cv.setPointerCapture(ev.pointerId); ctx.beginPath(); ctx.moveTo(...pos(ev)); };
     cv.onpointermove = ev => { if (!dessine) return; ctx.lineTo(...pos(ev)); ctx.stroke(); };
     cv.onpointerup = cv.onpointercancel = () => dessine = false;
-    eff.onclick = () => { ctx.clearRect(0,0,cv.width,cv.height); vide = true; };
-    ok.onclick = async () => {
-      if (!c1.checked || !c2.checked || !c3.checked) return toast('Merci de cocher les 3 premières cases');
-      if (!nomS.value.trim()) return toast('Merci d\'indiquer votre nom');
+    $('eff').onclick = () => { ctx.clearRect(0,0,cv.width,cv.height); vide = true; };
+    $('ok').onclick = async () => {
+      if (!$('c1').checked || !$('c2').checked) return toast('Merci de cocher les deux cases');
+      if (!$('nomS').value.trim()) return toast('Merci d\'indiquer votre nom');
       if (vide) return toast('Merci de signer');
-      const texte = CONSENTS[pre.value] + '\n\n' +
-        '☑ J\'ai lu et compris ce document, et j\'ai pu poser toutes mes questions.\n☑ Je certifie être majeure.\n' +
-        '☑ J\'accepte la conservation de mes données pour le suivi de mes soins.\n' +
-        (c4.checked ? '☑ J\'autorise' : '☐ Je n\'autorise pas') + ' les photos avant/après pour les réseaux sociaux.';
-      ok.disabled = true;
-      const { error } = await sb.rpc('signer_consentement', { p_token: token, p_prestation: pre.value, p_texte: texte, p_signature: cv.toDataURL('image/png'), p_nom: nomS.value.trim() });
-      ok.disabled = false;
+      const maintenant = new Date().toLocaleString('fr-FR');
+      const pr = e.projet || {};
+      const texte = CONSENT_PAGES.map(pg => `— ${pg.t.toUpperCase()} —\n${pageTexte(pg)}\n✓ Lu et approuvé le ${maintenant}`).join('\n\n')
+        + `\n\n— SIGNATURE —\n${CONFIRMATION}\n☑ Je certifie être majeure.\n☑ J'accepte la conservation de mes données pour le suivi de mes soins.\n`
+        + `${pr.tag==='oui'?'☑ J\'accepte':'☐ Je n\'accepte pas'} d'être identifiée sur Instagram.\nTechnique souhaitée : ${pr.technique||'—'}`;
+      $('ok').disabled = true;
+      const { error } = await sb.rpc('signer_consentement', { p_token: token, p_prestation: 'Maquillage semi-permanent des sourcils' + (pr.technique && pr.technique !== 'Je ne sais pas encore' ? ' – ' + pr.technique : ''), p_texte: texte, p_signature: cv.toDataURL('image/png'), p_nom: $('nomS').value.trim() });
+      $('ok').disabled = false;
       if (error) return erreur(error);
+      delete consentLu[token];
       toast('Consentement signé ✓'); location.hash = '#/c/' + token + '/accueil';
     };
   }
 
   if (onglet === 'messages') {
-    z.innerHTML = `<div class="chat" id="chat"></div><div class="envoi"><textarea id="txt" placeholder="Votre message…"></textarea><button class="btn" id="env">Envoyer</button></div>
-      ${blocResa(e, token)}`;
+    z.innerHTML = `<h1>Messages</h1><p class="accent">Je vous réponds au plus vite</p>${sep()}<div class="chat" id="chat"></div><div class="envoi"><textarea id="txt" placeholder="Votre message…"></textarea><button class="btn" id="env">Envoyer</button></div>`;
     let nb = -1;
     const afficher = msgs => {
       if (msgs.length === nb) return; nb = msgs.length;
-      chat.innerHTML = msgs.length ? msgs.map(m => `<div class="bulle ${m.auteur==='cliente'?'moi':'elle'}">${esc(m.contenu)}<small>${fDT(m.date)}</small></div>`).join('') : '<div class="vide">Écrivez-moi, je vous réponds au plus vite ✨</div>';
+      $('chat').innerHTML = msgs.length ? msgs.map(m => `<div class="bulle ${m.auteur==='cliente'?'moi':'elle'}">${esc(m.contenu)}<small>${fDT(m.date)}</small></div>`).join('') : '<div class="vide">Écrivez-moi, je vous réponds au plus vite ✨</div>';
     };
     afficher(e.messages);
-    env.onclick = async () => { const t = txt.value.trim(); if (!t) return; env.disabled = true;
-      const { error } = await sb.rpc('message_cliente', { p_token: token, p_contenu: t }); env.disabled = false;
-      if (error) return erreur(error); txt.value = '';
+    $('env').onclick = async () => { const t = $('txt').value.trim(); if (!t) return; $('env').disabled = true;
+      const { error } = await sb.rpc('message_cliente', { p_token: token, p_contenu: t }); $('env').disabled = false;
+      if (error) return erreur(error); $('txt').value = '';
       const { data } = await sb.rpc('espace_cliente', { p_token: token }); if (data) afficher(data.messages); };
     poll = setInterval(async () => { const { data } = await sb.rpc('espace_cliente', { p_token: token }); if (data) afficher(data.messages); }, 8000);
   }
@@ -466,4 +648,3 @@ route();
 </script>
 </body>
 </html>
-github.com/ashiinybrowartist-cyber/Ashiiny-app/edit/main/index.html
